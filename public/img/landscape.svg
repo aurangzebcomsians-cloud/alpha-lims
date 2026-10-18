@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9cbd9"/><stop offset=".55" stop-color="#dbe5e8"/><stop offset="1" stop-color="#e9eeea"/></linearGradient>
+<linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb3a6"/><stop offset="1" stop-color="#b5c4b6"/></linearGradient>
+<linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9c7e"/><stop offset="1" stop-color="#6c8b6c"/></linearGradient>
+<linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7f5f"/><stop offset="1" stop-color="#46634a"/></linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="1.4"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#sky)"/>
+<g opacity=".55" fill="#fff" filter="url(#soft)"><ellipse cx="300" cy="150" rx="260" ry="26"/><ellipse cx="1180" cy="110" rx="320" ry="22"/><ellipse cx="800" cy="230" rx="380" ry="18"/></g>
+<path d="M0 520 C200 490 360 505 560 495 S980 470 1200 492 1480 500 1600 486 V640 H0Z" fill="url(#far)" opacity=".85"/>
+<g fill="#8d9d94" filter="url(#soft)" transform="translate(760 420)">
+<path d="M0 78 V30 h14 v-14 h10 v14 h14 v-14 h10 v14 h14 v-14 h10 v14 h12 V78Z"/>
+<path d="M-26 78 V44 h12 v-9 h8 v9 h10 v34Z"/><path d="M110 78 V40 h12 v-9 h8 v9 h12 v38Z"/>
+<rect x="-70" y="68" width="260" height="14"/>
+</g>
+<path d="M0 575 C180 545 330 560 520 552 S900 535 1100 556 1450 548 1600 540 V700 H0Z" fill="url(#mid)" opacity=".92"/>
+<g fill="none" stroke="#a8bfc9" stroke-width="10" stroke-linecap="round" opacity=".8"><path d="M-20 640 C140 610 220 660 380 640 S640 600 760 612"/></g>
+<path d="M0 640 C220 612 420 640 640 628 S1040 604 1260 626 1500 640 1600 624 V820 H0Z" fill="url(#near)" opacity=".95"/>
+<g opacity=".18" fill="#fff"><path d="M0 690 C300 668 560 700 860 684 S1320 670 1600 690 V720 H0Z"/><path d="M0 760 C260 742 620 772 920 756 S1380 744 1600 762 V790 H0Z"/></g>
+<rect y="800" width="1600" height="200" fill="#3d5a43"/>
+<rect y="760" width="1600" height="90" fill="#3d5a43" opacity=".55" filter="url(#soft)"/>
+</svg>

@@ -1,0 +1,609 @@
+[
+{
+"name": "login",
+"hash": "#/",
+"js": "fetch('/api/logout',{method:'POST',headers:{'X-Requested-With':'alpha'}}).then(()=>location.reload())",
+"after": 2500,
+"nologin": true
+},
+{
+"name": "dashboard",
+"hash": "#/dashboard",
+"wait": 3000
+},
+{
+"name": "dashboard-full",
+"hash": "#/dashboard",
+"wait": 3500,
+"h": 1300
+},
+{
+"name": "palette",
+"hash": "#/dashboard",
+"js": "document.querySelector('[title*=\"heme\"],[aria-label*=\"heme\"],.tb-btn:last-of-type')?.click()",
+"after": 900
+},
+{
+"name": "search",
+"hash": "#/dashboard",
+"js": "document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',metaKey:true,ctrlKey:true,bubbles:true}))",
+"after": 900
+},
+{
+"name": "glass",
+"hash": "#/dashboard",
+"wait": 3000,
+"js": "localStorage.setItem('alpha.surface','glass');document.documentElement.dataset.surface='glass';1",
+"after": 1200
+},
+{
+"name": "customers",
+"hash": "#/customers"
+},
+{
+"name": "customer-detail",
+"hash": "#/customers/1",
+"wait": 2200,
+"h": 1300
+},
+{
+"name": "contacts",
+"hash": "#/contacts"
+},
+{
+"name": "projects",
+"hash": "#/projects"
+},
+{
+"name": "projects-completed",
+"hash": "#/projects?state=completed"
+},
+{
+"name": "project-detail",
+"hash": "#/projects/1",
+"wait": 2500,
+"h": 1300
+},
+{
+"name": "inquiries",
+"hash": "#/inquiries"
+},
+{
+"name": "quotations",
+"hash": "#/quotations"
+},
+{
+"name": "confirmations",
+"hash": "#/confirmations"
+},
+{
+"name": "quote-approvals",
+"hash": "#/quote-approvals"
+},
+{
+"name": "orders",
+"hash": "#/orders"
+},
+{
+"name": "board",
+"hash": "#/board"
+},
+{
+"name": "schedule",
+"hash": "#/schedule",
+"wait": 2500
+},
+{
+"name": "reports",
+"hash": "#/reports"
+},
+{
+"name": "report-approvals",
+"hash": "#/report-approvals"
+},
+{
+"name": "deliveries",
+"hash": "#/deliveries"
+},
+{
+"name": "financial",
+"hash": "#/financial",
+"wait": 2500
+},
+{
+"name": "invoices",
+"hash": "#/invoices"
+},
+{
+"name": "receivables",
+"hash": "#/financial?tab=receivables",
+"wait": 2500
+},
+{
+"name": "samples",
+"hash": "#/samples"
+},
+{
+"name": "sample-detail",
+"hash": "#/samples/1",
+"wait": 2500,
+"h": 1300
+},
+{
+"name": "lab-review",
+"hash": "#/lab-review"
+},
+{
+"name": "concrete",
+"hash": "#/concrete-crushing/testing"
+},
+{
+"name": "field-tests",
+"hash": "#/field-tests/sand_cone"
+},
+{
+"name": "quality",
+"hash": "#/quality"
+},
+{
+"name": "equipment",
+"hash": "#/equipment"
+},
+{
+"name": "equipment-detail",
+"hash": "#/equipment/1",
+"wait": 2800,
+"h": 1300
+},
+{
+"name": "calibration",
+"hash": "#/calibration",
+"wait": 2500
+},
+{
+"name": "instruments",
+"hash": "#/instruments",
+"wait": 2500
+},
+{
+"name": "datasets",
+"hash": "#/datasets"
+},
+{
+"name": "drilling",
+"hash": "#/drilling"
+},
+{
+"name": "fleet",
+"hash": "#/fleet"
+},
+{
+"name": "fuel",
+"hash": "#/fuel"
+},
+{
+"name": "rpt-centre",
+"hash": "#/rpt",
+"wait": 2500,
+"h": 1300
+},
+{
+"name": "rpt-invoice",
+"hash": "#/rpt/invoice-register",
+"wait": 2500
+},
+{
+"name": "rpt-ageing",
+"hash": "#/rpt/receivables-aging",
+"wait": 2500
+},
+{
+"name": "rpt-saved",
+"hash": "#/rpt/saved"
+},
+{
+"name": "designer",
+"hash": "#/report-designer",
+"wait": 2500
+},
+{
+"name": "users",
+"hash": "#/users"
+},
+{
+"name": "permissions",
+"hash": "#/permissions",
+"wait": 2500
+},
+{
+"name": "settings",
+"hash": "#/settings",
+"wait": 2200
+},
+{
+"name": "audit",
+"hash": "#/audit"
+},
+{
+"name": "help",
+"hash": "#/help",
+"wait": 2200
+},
+{
+"name": "mobile-dashboard",
+"hash": "#/dashboard",
+"w": 390,
+"h": 844,
+"wait": 3000
+},
+{
+"name": "mobile-projects",
+"hash": "#/projects",
+"w": 390,
+"h": 844,
+"wait": 2500
+},
+{
+"name": "mobile-quote",
+"hash": "#/quotations",
+"w": 390,
+"h": 844,
+"wait": 2500
+},
+{
+"name": "dark",
+"hash": "#/dashboard",
+"wait": 2500,
+"js": "localStorage.setItem('alpha.theme','dark');document.documentElement.dataset.theme='dark';1",
+"after": 1000
+},
+{
+"name": "customer-form",
+"wait": 2300,
+"hash": "#/customers?new=1",
+"h": 1000
+},
+{
+"name": "customer-form-contacts",
+"wait": 2300,
+"hash": "#/customers?new=1",
+"h": 900,
+"js": "[...document.querySelectorAll('.ftab')].find(b=>b.textContent.trim().toLowerCase().includes(\"contacts\"))?.click();1",
+"after": 1300
+},
+{
+"name": "customer-detail2",
+"wait": 2300,
+"hash": "#/customers/1",
+"h": 1150
+},
+{
+"name": "contact-list",
+"wait": 2300,
+"hash": "#/contacts"
+},
+{
+"name": "project-form",
+"wait": 2300,
+"hash": "#/projects?new=1",
+"h": 1100
+},
+{
+"name": "project-form-parties",
+"wait": 2300,
+"hash": "#/projects?new=1",
+"h": 1250,
+"js": "document.querySelector('.modal .modal-b, .modal-body, .modal')?.scrollBy?.(0,700);1",
+"after": 1300
+},
+{
+"name": "project-form-settings",
+"wait": 2300,
+"hash": "#/projects?new=1",
+"h": 1000,
+"js": "[...document.querySelectorAll('.ftab')].find(b=>b.textContent.trim().toLowerCase().includes(\"settings\"))?.click();1",
+"after": 1300
+},
+{
+"name": "project-form-major",
+"wait": 2300,
+"hash": "#/projects?new=1",
+"h": 1000,
+"js": "[...document.querySelectorAll('.ftab')].find(b=>b.textContent.trim().toLowerCase().includes(\"major\"))?.click();1",
+"after": 1300
+},
+{
+"name": "project-detail2",
+"wait": 2300,
+"hash": "#/projects/1",
+"h": 1250
+},
+{
+"name": "quotation-list",
+"wait": 2300,
+"hash": "#/quotations",
+"h": 1000
+},
+{
+"name": "quote-header",
+"wait": 2300,
+"hash": "#/quotations/1",
+"h": 1250
+},
+{
+"name": "quote-lines",
+"wait": 2300,
+"hash": "#/quotations/1",
+"h": 1150,
+"js": "[...document.querySelectorAll('.ftab')].find(b=>b.textContent.trim().toLowerCase().includes(\"quote lines\"))?.click();1",
+"after": 1300
+},
+{
+"name": "quote-additional",
+"wait": 2300,
+"hash": "#/quotations/1",
+"h": 1150,
+"js": "[...document.querySelectorAll('.ftab')].find(b=>b.textContent.trim().toLowerCase().includes(\"additional\"))?.click();1",
+"after": 1300
+},
+{
+"name": "quote-market",
+"wait": 2300,
+"hash": "#/quotations/1",
+"h": 1000,
+"js": "[...document.querySelectorAll('.ftab')].find(b=>b.textContent.trim().toLowerCase().includes(\"status\"))?.click();1",
+"after": 1300
+},
+{
+"name": "quote-approval-tab",
+"wait": 2300,
+"hash": "#/quotations/1",
+"h": 900,
+"js": "[...document.querySelectorAll('.ftab')].find(b=>b.textContent.trim().toLowerCase().includes(\"approval act\"))?.click();1",
+"after": 1300
+},
+{
+"name": "quote-print",
+"wait": 2300,
+"url": "/print/quotation/1",
+"h": 1300
+},
+{
+"name": "confirmation-window",
+"wait": 2300,
+"hash": "#/confirmations/1",
+"h": 1250
+},
+{
+"name": "confirmation-review",
+"wait": 2300,
+"hash": "#/confirmations/1",
+"h": 1000,
+"js": "[...document.querySelectorAll('.ftab')].find(b=>b.textContent.trim().toLowerCase().includes(\"contract review\"))?.click();1",
+"after": 1300
+},
+{
+"name": "orders2",
+"wait": 2300,
+"hash": "#/orders",
+"h": 1000
+},
+{
+"name": "order-window",
+"wait": 2300,
+"hash": "#/orders/1",
+"h": 1100
+},
+{
+"name": "order-header",
+"wait": 2300,
+"hash": "#/orders/1?tab=header",
+"h": 1350
+},
+{
+"name": "order-team",
+"wait": 2300,
+"hash": "#/orders/1?tab=team",
+"h": 1000
+},
+{
+"name": "order-plan",
+"wait": 2300,
+"hash": "#/orders/1?tab=plan",
+"h": 1000
+},
+{
+"name": "order-packager",
+"wait": 2300,
+"hash": "#/orders/1?tab=packager",
+"h": 1000
+},
+{
+"name": "edit-service",
+"wait": 2300,
+"hash": "#/orders",
+"h": 1250,
+"js": "document.querySelectorAll('.dg')[1]?.querySelector('tbody tr')?.click();[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Edit'||b.title==='Edit')?.click();1",
+"after": 1300
+},
+{
+"name": "reports2",
+"wait": 2300,
+"hash": "#/reports",
+"h": 1000
+},
+{
+"name": "doc-viewer",
+"wait": 2300,
+"hash": "#/reports",
+"h": 1100,
+"js": "document.querySelector('.dg tbody tr')?.click();1",
+"after": 1300
+},
+{
+"name": "report-approvals2",
+"wait": 2300,
+"hash": "#/report-approvals",
+"h": 1000
+},
+{
+"name": "report-print",
+"wait": 2300,
+"url": "/print/report/1",
+"h": 1300
+},
+{
+"name": "financial2",
+"wait": 2300,
+"hash": "#/financial",
+"h": 1000
+},
+{
+"name": "invoice-header",
+"wait": 2300,
+"hash": "#/invoices/1",
+"h": 1350
+},
+{
+"name": "invoice-lines",
+"wait": 2300,
+"hash": "#/invoices/1?tab=lines",
+"h": 1150
+},
+{
+"name": "invoice-print",
+"wait": 2300,
+"url": "/print/invoice/1",
+"h": 1300
+},
+{
+"name": "deliveries2",
+"wait": 2300,
+"hash": "#/deliveries",
+"h": 1000
+},
+{
+"name": "delivery-window",
+"wait": 2300,
+"hash": "#/deliveries/1",
+"h": 1250
+},
+{
+"name": "delivery-print",
+"wait": 2300,
+"url": "/print/delivery/1",
+"h": 1200
+},
+{
+"name": "act-incomplete",
+"wait": 3000,
+"hash": "#/activities/incomplete",
+"h": 1350
+},
+{
+"name": "act-complete",
+"wait": 3000,
+"hash": "#/activities/complete",
+"h": 1350
+},
+{
+"name": "dash-orders",
+"wait": 3800,
+"hash": "#/dash/orders/my",
+"h": 1700
+},
+{
+"name": "dash-reporting",
+"wait": 3800,
+"hash": "#/dash/reporting/my",
+"h": 1700
+},
+{
+"name": "dash-sales2",
+"wait": 3500,
+"hash": "#/dash/sales/my",
+"h": 1500
+},
+{
+"name": "equipment2",
+"wait": 2300,
+"hash": "#/equipment",
+"h": 1000
+},
+{
+"name": "equipment-form",
+"wait": 2300,
+"hash": "#/equipment",
+"h": 1250,
+"js": "[...document.querySelectorAll('button,a')].find(b=>b.textContent.trim().toLowerCase().includes(\"register equipment\"))?.click();1",
+"after": 1300
+},
+{
+"name": "equipment-form-calib",
+"wait": 2300,
+"hash": "#/equipment",
+"h": 1250,
+"js": "[...document.querySelectorAll('button,a')].find(b=>b.textContent.trim().toLowerCase().includes(\"register equipment\"))?.click();1;setTimeout(()=>{[...document.querySelectorAll('.ftab')].find(b=>b.textContent.trim().toLowerCase().includes(\"calibrations\"))?.click();1},500);1",
+"after": 1300
+},
+{
+"name": "equipment-label",
+"wait": 2300,
+"url": "/print/equipment/1",
+"h": 1000
+},
+{
+"name": "service-form",
+"wait": 2300,
+"hash": "#/services",
+"h": 1250,
+"js": "[...document.querySelectorAll('button,a')].find(b=>b.textContent.trim().toLowerCase().includes(\"add service\"))?.click();1",
+"after": 1300
+},
+{
+"name": "employee-form",
+"wait": 2300,
+"hash": "#/employees",
+"h": 1150,
+"js": "[...document.querySelectorAll('button,a')].find(b=>b.textContent.trim().toLowerCase().includes(\"add employee\"))?.click();1",
+"after": 1300
+},
+{
+"name": "employees2",
+"wait": 2300,
+"hash": "#/employees",
+"h": 1000
+},
+{
+"name": "services2",
+"wait": 2300,
+"hash": "#/services",
+"h": 1000
+},
+{
+"name": "vehicle-form",
+"wait": 2300,
+"hash": "#/fleet",
+"h": 1250,
+"js": "[...document.querySelectorAll('button,a')].find(b=>b.textContent.trim().toLowerCase().includes(\"add vehicle\"))?.click();1",
+"after": 1300
+},
+{
+"name": "fleet2",
+"wait": 2300,
+"hash": "#/fleet",
+"h": 1000
+},
+{
+"name": "masters",
+"wait": 2300,
+"hash": "#/masters/department",
+"h": 900
+},
+{
+"name": "users2",
+"wait": 2300,
+"hash": "#/users",
+"h": 900
+}
+]

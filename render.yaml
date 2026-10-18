@@ -1,0 +1,16 @@
+# Render Blueprint: free, always-reachable demo link (sleeps after 15 min idle, wakes in ~1 min; demo data resets on restart).
+services:
+  - type: web
+    name: alpha-lims-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ALPHA_SEED_DEMO
+        value: "1"
+      - key: ALPHA_SECRET_KEY
+        generateValue: true
+      - key: ALPHA_TRUST_PROXY
+        value: "loopback, linklocal, uniquelocal"

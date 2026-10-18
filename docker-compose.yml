@@ -1,0 +1,50 @@
+# Alpha LIMS behind Caddy (automatic HTTPS). Only Caddy is exposed; the app and its data are on a private network.
+#   cp .env.example .env   (edit it)   &&   docker compose up -d --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      ALPHA_DATA: /data
+      ALPHA_TRUST_PROXY: loopback, linklocal, uniquelocal
+    volumes:
+      - alpha-data:/data
+      - alpha-backups:/backups
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [internal]
+    expose: ["4300"]
+  backup:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: { ALPHA_DATA: /data, ALPHA_BACKUP_DIR: /backups }
+    volumes:
+      - alpha-data:/data:ro
+      - alpha-backups:/backups
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [internal]
+    entrypoint: ["/bin/sh", "-c", "while true; do node /app/deploy/backup.js create || true; sleep 86400; done"]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    environment:
+      ALPHA_DOMAIN: ${ALPHA_DOMAIN:?set ALPHA_DOMAIN in .env}
+    volumes:
+      - ./deploy/docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [internal, edge]
+networks:
+  internal: { internal: false }
+  edge: {}
+volumes: { alpha-data: {}, alpha-backups: {}, caddy-data: {}, caddy-config: {} }
