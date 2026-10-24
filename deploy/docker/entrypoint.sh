@@ -5,7 +5,7 @@
 set -e
 cd /app
 USERS=$(node -e "try{const{q}=require('./server/db');console.log(q.get('SELECT COUNT(*) c FROM users').c)}catch(e){console.log(0)}" 2>/dev/null || echo 0)
-if [ "${USERS:-0}" = "0" ] && [ "$ALPHA_SEED_DEMO" != "1" ] && [ -z "$ALPHA_ADMIN_PASSWORD" ]; then
+if [ "${USERS:-0}" = "0" ] && [ "$ALPHA_SEED_DEMO" != "1" ] && [ -z "$ALPHA_ADMIN_PASSWORD" ] && [ -z "$RENDER" ]; then
   echo "First start: set ALPHA_SEED_DEMO=1 (demo) or ALPHA_ADMIN_PASSWORD (empty system) in .env" >&2; exit 1
 fi
 if [ "${USERS:-0}" != "0" ] && [ "$ALPHA_SEED_DEMO" = "1" ]; then
