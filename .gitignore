@@ -2,7 +2,6 @@ node_modules/
 data/
 *.log
 backups/
-.env
 docs/guide/img/
 docs/guide/imgj/
 docs/guide/*.html
@@ -12,3 +11,4 @@ docs/guide/*.pdf
 docs/guide/handbook.html
 docs/guide/plan.html
 docs/engineering-perf.json
+config.bat
