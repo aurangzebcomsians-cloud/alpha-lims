@@ -43,6 +43,7 @@ OBS.mountPublic(app);
 app.get('/verify/:token', wrap((req, res) => { res.type('html').send(P.verifyPage(req.params.token, req)); }));
 
 // ---------- auth (login, MFA, logout, public config: server/security.js) ----------
+app.use('/api/login', (req, res, next) => { if (global.__alphaFirstStart) return res.status(503).json({ error: 'Alpha is preparing its data (first start). Try again in about a minute.' }); next(); });
 SEC.mountPublic(app, { wrap });
 
 // everything below needs a session
@@ -262,8 +263,18 @@ app.use((err, req, res, next) => {
 const PORT = Number(process.env.PORT) || 4300;
 const HOST = process.env.ALPHA_HOST || '0.0.0.0';
 if (require.main === module) {
-  if (!q.get('SELECT 1 FROM users LIMIT 1')) console.log('No users found: run "npm run seed" first.');
   const server = app.listen(PORT, HOST, () => console.log(`Alpha running on http://${HOST}:${PORT}`));
   OBS.shutdown(server);
+  if (!q.get('SELECT 1 FROM users LIMIT 1')) {
+    // first start: build the data AFTER the port is open, so slow hosts pass their health checks meanwhile
+    const script = process.env.ALPHA_SEED_DEMO === '1' ? ['seed.js', '--reset'] : process.env.ALPHA_ADMIN_PASSWORD ? ['create-admin.js'] : null;
+    if (!script) console.log('No users found: run "npm run seed" (demo data) or server/create-admin.js first.');
+    else {
+      global.__alphaFirstStart = true;
+      console.log(`First start: ${script[0] === 'seed.js' ? 'loading the demo data' : 'creating the administrator'}...`);
+      const p = require('child_process').spawn(process.execPath, [path.join(__dirname, script[0]), ...script.slice(1)], { stdio: 'inherit' });
+      p.on('exit', (code) => { global.__alphaFirstStart = false; console.log(code ? `First start failed (exit ${code}) - it will be retried at the next start` : 'First start finished - you can sign in now.'); });
+    }
+  }
 }
 module.exports = app;
