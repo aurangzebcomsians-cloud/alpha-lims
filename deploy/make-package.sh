@@ -9,7 +9,7 @@ T=$(mktemp -d); ALPHA_DATA="$T" /usr/local/bin/node server/seed.js >/dev/null 2>
 mkdir -p "$OUT/Alpha/data/uploads"; cp -R "$T/uploads/." "$OUT/Alpha/data/uploads/"
 /usr/local/bin/node -e "const {DatabaseSync}=require('node:sqlite');const d=new DatabaseSync('$T/alpha.db');d.exec(\"VACUUM INTO '$OUT/Alpha/data/alpha.db'\")"
 rm -rf "$T"
-cp docs/guide/Alpha-LIMS-User-Guide.pdf docs/guide/Alpha-LIMS-Quick-Start.pdf docs/guide/Alpha-Security-Scaling-Plan.pdf "$OUT/"
+cp docs/guide/Alpha-LIMS-User-Guide.pdf docs/guide/Alpha-LIMS-Quick-Start.pdf docs/guide/Alpha-Security-Scaling-Plan.pdf docs/guide/Alpha-Product-Engineering-Handbook.pdf "$OUT/"
 cat > "$OUT/START-ALPHA.command" <<'EOS'
 #!/bin/bash
 cd "$(dirname "$0")/Alpha" || exit 1
@@ -34,6 +34,7 @@ ALPHA LIMS - package contents
 Alpha-LIMS-User-Guide.pdf   Complete user guide (all modules, with screenshots)
 Alpha-LIMS-Quick-Start.pdf  Two-page quick-start card
 Alpha-Security-Scaling-Plan.pdf  Security controls, scaling roadmap and secure deployment guide
+Alpha-Product-Engineering-Handbook.pdf  Requirements, roadmap, backlog, architecture, decisions, quality, operations
 START-ALPHA.command         Mac: double-click to start Alpha and open it in your browser
 start-alpha.bat             Windows: double-click to start Alpha and open it in your browser
 Alpha/                      The software (Node.js application, demo database included in Alpha/data)

@@ -55,3 +55,7 @@ Each area has its own schema file (`server/schema/`), seed (`server/seed4*.js`, 
 
 ## v8 - security hardening, backups and container deployment
 See `SECURITY.md`, `DEPLOYMENT.md` and `docs/guide/Alpha-Security-Scaling-Plan.pdf`. New: `server/security.js` (lockout, rate limits, TOTP two-factor, password policy, strict headers/CSP, hashed idle-timeout sessions, Security centre API), `public/js/pages/security.js` (Security centre + MFA set-up), `deploy/backup.js` (AES-256-GCM encrypted backups, verify/restore, optional Supabase upload), `server/create-admin.js`, `Dockerfile`, `docker-compose.yml` (Caddy HTTPS, non-root read-only containers, daily backup service), `.env.example`. Test: `test/e2e-sec.js` (45 checks).
+
+
+## v9 - product engineering (2.0.0)
+`npm test` (1,030 checks, throwaway DB), `npm run check`, `npm run routes` (docs/api/routes.md), `npm run perf`; GitHub Actions CI + Dependabot; observability (`/api/health/live|ready`, admin `/api/metrics`, request ids, JSON logs, graceful shutdown); docs: `docs/product/` (PRD, roadmap, backlog), `docs/engineering/` (architecture, quality, operations), `docs/adr/`, `CONTRIBUTING.md`, `CHANGELOG.md`; PDF handbook `docs/guide/Alpha-Product-Engineering-Handbook.pdf`.

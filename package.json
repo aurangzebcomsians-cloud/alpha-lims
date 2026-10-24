@@ -1,12 +1,17 @@
 {
   "name": "alpha",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Alpha - Geophysical LIMS (quotations, orders, reports, invoicing)",
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",
     "seed": "node server/seed.js",
-    "reseed": "node server/seed.js --reset"
+    "reseed": "node server/seed.js --reset",
+    "test": "node test/run-all.js",
+    "check": "node scripts/check-syntax.js",
+    "routes": "node scripts/list-routes.js",
+    "perf": "node scripts/perf-smoke.js",
+    "backup": "node deploy/backup.js create"
   },
   "keywords": [],
   "author": "",
@@ -19,5 +24,8 @@
     "multer": "^2.4.0",
     "qrcode": "^1.5.4"
   },
-  "private": true
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
 }

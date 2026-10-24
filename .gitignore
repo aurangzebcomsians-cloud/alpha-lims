@@ -9,3 +9,6 @@ docs/guide/*.html
 scratchpad/
 .DS_Store
 docs/guide/*.pdf
+docs/guide/handbook.html
+docs/guide/plan.html
+docs/engineering-perf.json

@@ -22,6 +22,8 @@ const wrap = (fn) => (req, res, next) => { try { const r = fn(req, res); if (r !
 R2.mountPublic(app, { wrap });
 app.use(express.json({ limit: '12mb' }));
 
+const OBS = require('./observability');
+app.use(OBS.middleware);
 const SEC = require('./security');
 app.use(SEC.headers);
 app.use('/api', SEC.apiLimit);
@@ -35,7 +37,7 @@ app.use(express.static(PUB, { etag: true, maxAge: 0 }));
 const int = (v) => { const n = parseInt(v, 10); if (!Number.isFinite(n)) throw new HttpError(400, 'Invalid id'); return n; };
 const ip = (req) => req.ip || req.socket.remoteAddress || '';
 
-app.get('/api/health', (req, res) => res.json({ ok: true, app: 'Alpha' }));
+OBS.mountPublic(app);
 
 // public report verification (QR target)
 app.get('/verify/:token', wrap((req, res) => { res.type('html').send(P.verifyPage(req.params.token, req)); }));
@@ -59,6 +61,7 @@ app.use('/files', requireUser);
 
 app.get('/api/me', wrap((req) => ({ ...req.user, role_label: A.ROLES[req.user.role].label, caps: A.capsFor(req.user.role) })));
 SEC.mount(app, { wrap, int });
+OBS.mountAuthed(app);
 
 // ---------- data / lists / dashboards ----------
 require('./x-frontoffice').mount(app, { wrap, int });
@@ -253,14 +256,14 @@ app.use((err, req, res, next) => {
   if (err instanceof HttpError) return res.status(err.status).json(req.path.startsWith('/api') || req.xhr ? { error: err.message } : { error: err.message });
   if (err instanceof multer.MulterError) return res.status(400).json({ error: err.code === 'LIMIT_FILE_SIZE' ? 'File is larger than 60 MB' : err.message });
   if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Malformed request' });
-  console.error(err);
-  res.status(500).json({ error: 'Something went wrong on the server' });
+  OBS.errorHandler(err, req, res);
 });
 
 const PORT = Number(process.env.PORT) || 4300;
 const HOST = process.env.ALPHA_HOST || '0.0.0.0';
 if (require.main === module) {
   if (!q.get('SELECT 1 FROM users LIMIT 1')) console.log('No users found: run "npm run seed" first.');
-  app.listen(PORT, HOST, () => console.log(`Alpha running on http://${HOST}:${PORT}`));
+  const server = app.listen(PORT, HOST, () => console.log(`Alpha running on http://${HOST}:${PORT}`));
+  OBS.shutdown(server);
 }
 module.exports = app;

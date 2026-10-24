@@ -1,0 +1,34 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Syntax check (server + browser modules)
+        run: npm run check
+      - name: All test suites (throwaway database)
+        run: npm test
+      - name: Dependency vulnerabilities (production)
+        run: npm audit --omit=dev --audit-level=high
+  container:
+    runs-on: ubuntu-latest
+    needs: test
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t alpha-lims:ci .
+      - name: Smoke test the container
+        run: |
+          docker run -d --name alpha -e ALPHA_SEED_DEMO=1 -p 4300:4300 alpha-lims:ci
+          for i in $(seq 1 40); do curl -fs localhost:4300/api/health/ready && break; sleep 3; done
+          curl -fs localhost:4300/api/health/ready
+          docker logs alpha | tail -20
