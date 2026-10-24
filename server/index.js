@@ -267,7 +267,10 @@ if (require.main === module) {
   OBS.shutdown(server);
   if (!q.get('SELECT 1 FROM users LIMIT 1')) {
     // first start: build the data AFTER the port is open, so slow hosts pass their health checks meanwhile
-    const script = process.env.ALPHA_SEED_DEMO === '1' ? ['seed.js', '--reset'] : process.env.ALPHA_ADMIN_PASSWORD ? ['create-admin.js'] : null;
+    // empty database: admin password given -> create the administrator; otherwise load the demo data unless this is explicitly
+    // production (NODE_ENV=production without ALPHA_SEED_DEMO=1), where an empty system must be set up deliberately
+    const demo = process.env.ALPHA_SEED_DEMO === '1' || (!process.env.ALPHA_ADMIN_PASSWORD && process.env.NODE_ENV !== 'production');
+    const script = process.env.ALPHA_ADMIN_PASSWORD && process.env.ALPHA_SEED_DEMO !== '1' ? ['create-admin.js'] : demo ? ['seed.js', '--reset'] : null;
     if (!script) console.log('No users found: run "npm run seed" (demo data) or server/create-admin.js first.');
     else {
       global.__alphaFirstStart = true;
