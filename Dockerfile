@@ -1,10 +1,10 @@
 # Alpha LIMS - production image (non-root, minimal, read-only friendly)
-FROM node:24-bookworm-slim AS deps
+FROM node:26-bookworm-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts
 
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 ENV NODE_ENV=production PORT=4300 ALPHA_HOST=0.0.0.0 ALPHA_DATA=/data
 RUN apt-get update && apt-get install -y --no-install-recommends tini tar ca-certificates && rm -rf /var/lib/apt/lists/* \
  && mkdir -p /data /backups && chown node:node /data /backups
