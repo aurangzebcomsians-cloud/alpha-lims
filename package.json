@@ -4,7 +4,7 @@
   "description": "Alpha - Geophysical LIMS (quotations, orders, reports, invoicing)",
   "main": "server/index.js",
   "scripts": {
-    "start": "node server/index.js",
+    "start": "node init && node server/index.js",
     "seed": "node server/seed.js",
     "reseed": "node server/seed.js --reset",
     "test": "node test/run-all.js",
